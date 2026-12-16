@@ -53,6 +53,7 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bootstrap demo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
 
@@ -75,7 +76,7 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
     <div class="row justify-content-center">
     <div class="col-8">
     
-        <table class="table table=striped table-hover">
+        <table class="table table-striped table-hover<?= empty($result) ? ' mb-0' : '' ?>">
             <thead>
                 <th>Naam Achterbaan</th>
                 <th>Naam PretPark</th>
@@ -83,6 +84,7 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
                 <th>Topsnelheid (km/u)</th>
                 <th>hoogte (m)</th>
                 <th>Bouwjaar</th>
+                <th>verwijder</th>
             </thead>
             <tbody>
                 <?php foreach ($result as $rollercoaster):?>
@@ -93,10 +95,20 @@ $result = $statement->fetchAll(PDO::FETCH_OBJ);
                     <td><?= $rollercoaster->Topspeed; ?></td>
                     <td><?= $rollercoaster->Height; ?></td>
                     <td><?= $rollercoaster->YOFC; ?></td>
+                    <td class="text-center">
+    <a href="delete.php?id=<?= $rollercoaster->Id; ?>">
+        <i class="bi bi-x-square text-danger"></i>
+    </a>
+</td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
+        <?php if (empty($result)): ?>
+            <div class="alert alert-info text-center py-2 mb-0 rounded-top-0" role="alert">
+                Er zijn geen achtbanen beschikbaar op dit moment
+            </div>
+        <?php endif; ?>
     </div>
 </div>
 
